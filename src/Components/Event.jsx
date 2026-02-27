@@ -1,5 +1,6 @@
 import { Card, Col, Button, Badge } from 'react-bootstrap'
 import placeholder from '../assets/placeholder.jpg'
+import { Link } from 'react-router-dom'
 
 function Event({ event, onBook, onLike }) {
   const isSoldOut = event.nbTickets === 0
@@ -18,7 +19,9 @@ function Event({ event, onBook, onLike }) {
         <Card.Body>
           {/* Nom + badge Sold Out */}
           <Card.Title>
-            {event.name}{' '}
+            <Link to={`/events/${event.name}`} >
+              {event.name}
+            </Link>
             {isSoldOut && <Badge bg="danger">Sold Out</Badge>}
           </Card.Title>
 
